@@ -17,10 +17,10 @@ on:
         description: 'Choose artifact to deploy'
         required: true
         type: choice
-        default: 'ubuntu-latest-3.9'
+        default: 'ubuntu-22.04-3.9'
         options:
-          - ubuntu-latest-3.8
-          - ubuntu-latest-3.9
+          - ubuntu-22.04-3.8
+          - ubuntu-22.04-3.9
           - windows-latest-3.8
           - windows-latest-3.9
 
@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         PythonVersion: [ '3.8', '3.9' ]
-        OsType: ['ubuntu-latest', 'windows-latest']
+        OsType: ['ubuntu-22.04', 'windows-latest']
     runs-on: ${{ matrix.OsType }}
     defaults:
       run:
@@ -78,14 +78,14 @@ jobs:
           path: .
 
       - name: Upload helm artifacts
-        if: ${{ github.ref_name == 'main' && matrix.OsType == 'ubuntu-latest' && matrix.PythonVersion == '3.9' }}
+        if: ${{ github.ref_name == 'main' && matrix.OsType == 'ubuntu-22.04' && matrix.PythonVersion == '3.9' }}
         uses: actions/upload-artifact@v4
         with:
           name: helm-artifacts
           path: ${{ github.workspace }}/helm-charts
 
       - name: Upload kind cluster artifact
-        if: ${{ github.ref_name == 'main' && matrix.OsType == 'ubuntu-latest' && matrix.PythonVersion == '3.9' }}
+        if: ${{ github.ref_name == 'main' && matrix.OsType == 'ubuntu-22.04' && matrix.PythonVersion == '3.9' }}
         uses: actions/upload-artifact@v4
         with:
           name: kind-cluster
@@ -101,7 +101,7 @@ jobs:
     - uses: actions/download-artifact@v4
       name: Download python artifacts
       with:
-        name: ${{ inputs.artifact || 'ubuntu-latest-3.9' }}
+        name: ${{ inputs.artifact || 'ubuntu-22.04-3.9' }}
         path: .
 
     - name: Login to Docker Hub
